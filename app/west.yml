@@ -52,6 +52,10 @@ manifest:
       remote: urob
       revision: c08969627245adeddbcdb6dfc1a4c167c04160e2
       path: modules/zmk/tri-state
+    - name: zmk-adaptive-key
+      remote: urob
+      revision: e987227d625e8863343baf16bd11ff90310482a5
+      path: modules/zmk/adaptive-key
   group-filter: [+optional]
   self:
     west-commands: scripts/west-commands.yml

@@ -74,6 +74,7 @@ module.exports = {
             "keymaps/behaviors/dynamic-macros",
             "keymaps/behaviors/leader-key",
             "keymaps/behaviors/tri-state",
+            "keymaps/behaviors/adaptive-key",
             "keymaps/behaviors/key-toggle",
             "keymaps/behaviors/sticky-key",
             "keymaps/behaviors/sticky-layer",
