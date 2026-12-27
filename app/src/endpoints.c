@@ -48,6 +48,19 @@ LOG_MODULE_DECLARE(zmk, CONFIG_ZMK_LOG_LEVEL);
 
 static struct zmk_endpoint_instance current_instance = {};
 
+#if IS_ENABLED(CONFIG_ZMK_BEHAVIOR_LAST_DEVICE)
+static struct zmk_endpoint_instance last_connected_instance;
+static struct zmk_endpoint_instance previous_connected_instance;
+
+static void remember_connected_endpoint(struct zmk_endpoint_instance endpoint) {
+    if (endpoint.transport != ZMK_TRANSPORT_NONE &&
+        !zmk_endpoint_instance_eq(endpoint, last_connected_instance)) {
+        previous_connected_instance = last_connected_instance;
+        last_connected_instance = endpoint;
+    }
+}
+#endif
+
 // Transport to use if multiple endpoints are ready
 static enum zmk_transport preferred_transport = DEFAULT_TRANSPORT;
 
@@ -147,6 +160,26 @@ int zmk_endpoint_toggle_preferred_transport(void) {
         (preferred_transport == ZMK_TRANSPORT_USB) ? ZMK_TRANSPORT_BLE : ZMK_TRANSPORT_USB;
     return zmk_endpoint_set_preferred_transport(new_transport);
 }
+
+#if IS_ENABLED(CONFIG_ZMK_BEHAVIOR_LAST_DEVICE)
+int zmk_endpoint_select_previous(void) {
+    const struct zmk_endpoint_instance previous = previous_connected_instance;
+    if (previous.transport == ZMK_TRANSPORT_NONE) {
+        LOG_DBG("No previous endpoint");
+        return 0;
+    }
+
+#if IS_ENABLED(CONFIG_ZMK_BLE)
+    if (previous.transport == ZMK_TRANSPORT_BLE) {
+        int err = zmk_ble_prof_select(previous.ble.profile_index);
+        if (err < 0) {
+            return err;
+        }
+    }
+#endif
+    return zmk_endpoint_set_preferred_transport(previous.transport);
+}
+#endif
 
 static struct zmk_endpoint_instance get_instance_from_transport(enum zmk_transport transport) {
     struct zmk_endpoint_instance instance = {.transport = transport};
@@ -464,6 +497,9 @@ static int zmk_endpoints_init(void) {
 #endif
 
     current_instance = get_selected_instance();
+#if IS_ENABLED(CONFIG_ZMK_BEHAVIOR_LAST_DEVICE)
+    remember_connected_endpoint(current_instance);
+#endif
 
     return 0;
 }
@@ -487,6 +523,9 @@ static void update_current_endpoint(void) {
         zmk_endpoint_clear_reports();
 
         current_instance = new_instance;
+#if IS_ENABLED(CONFIG_ZMK_BEHAVIOR_LAST_DEVICE)
+        remember_connected_endpoint(current_instance);
+#endif
 
         char endpoint_str[ZMK_ENDPOINT_STR_LEN];
         zmk_endpoint_instance_to_str(current_instance, endpoint_str, sizeof(endpoint_str));

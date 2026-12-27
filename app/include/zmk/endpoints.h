@@ -74,6 +74,11 @@ enum zmk_transport zmk_endpoint_get_preferred_transport(void);
  */
 int zmk_endpoint_toggle_preferred_transport(void);
 
+#if IS_ENABLED(CONFIG_ZMK_BEHAVIOR_LAST_DEVICE)
+/** Selects the previous distinct endpoint, if one has been used. */
+int zmk_endpoint_select_previous(void);
+#endif
+
 /**
  * Gets the endpoint instance that will be preferred if it is connected.
  */

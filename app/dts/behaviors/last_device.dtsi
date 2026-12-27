@@ -1,0 +1,19 @@
+/*
+ * Copyright (c) 2022 The ZMK Contributors
+ * SPDX-License-Identifier: MIT
+ */
+
+#include <dt-bindings/zmk/behaviors.h>
+
+/ {
+    behaviors {
+#if ZMK_BEHAVIOR_OMIT(LAST_DEV)
+        /omit-if-no-ref/
+#endif
+        last_dev: last_device {
+            compatible = "zmk,behavior-last-device";
+            #binding-cells = <0>;
+            display-name = "Last Device";
+        };
+    };
+};
