@@ -134,3 +134,13 @@ config ZMK_BEHAVIOR_MACRO
     bool
     default y
     depends on DT_HAS_ZMK_BEHAVIOR_MACRO_ENABLED || DT_HAS_ZMK_BEHAVIOR_MACRO_ONE_PARAM_ENABLED || DT_HAS_ZMK_BEHAVIOR_MACRO_TWO_PARAM_ENABLED
+
+config ZMK_BEHAVIOR_DYNAMIC_MACRO
+    bool
+    default y
+    depends on DT_HAS_ZMK_BEHAVIOR_DYNAMIC_MACRO_ENABLED
+
+config ZMK_DYNAMIC_MACRO_MAX_ACTIONS
+    int "Maximum number of key events to record in a dynamic macro"
+    default 64
+    depends on ZMK_BEHAVIOR_DYNAMIC_MACRO
