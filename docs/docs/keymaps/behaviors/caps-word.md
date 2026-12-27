@@ -37,6 +37,18 @@ By default, the caps word will remain active when any alphanumeric character or 
 };
 ```
 
+#### Ending Caps Word on modifier presses
+
+Modifier presses normally keep Caps Word active. Add `break-on-modifiers` to an
+instance to end it when a modifier is pressed. Add individual modifiers to
+`continue-list` to keep Caps Word active for those keys.
+
+```dts
+&caps_word {
+    break-on-modifiers;
+};
+```
+
 #### Applied modifier(s)
 
 In addition, if you would like _multiple_ modifiers, instead of just `MOD_LSFT`, you can override the `mods` property:

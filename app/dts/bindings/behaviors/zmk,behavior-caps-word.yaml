@@ -13,3 +13,6 @@ properties:
     required: true
   mods:
     type: int
+  break-on-modifiers:
+    type: boolean
+    description: End Caps Word on a modifier press unless it is in the continue list.

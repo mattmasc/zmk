@@ -75,6 +75,7 @@ module.exports = {
             "keymaps/behaviors/leader-key",
             "keymaps/behaviors/tri-state",
             "keymaps/behaviors/adaptive-key",
+            "keymaps/behaviors/num-word",
             "keymaps/behaviors/key-toggle",
             "keymaps/behaviors/sticky-key",
             "keymaps/behaviors/sticky-layer",

@@ -56,6 +56,10 @@ manifest:
       remote: urob
       revision: e987227d625e8863343baf16bd11ff90310482a5
       path: modules/zmk/adaptive-key
+    - name: zmk-auto-layer
+      remote: urob
+      revision: b50d514219c5ad61198f9a8be137c59d0674b11c
+      path: modules/zmk/auto-layer
   group-filter: [+optional]
   self:
     west-commands: scripts/west-commands.yml

@@ -37,11 +37,12 @@ Definition file: [zmk/app/dts/bindings/behaviors/zmk,behavior-caps-word.yaml](ht
 
 Applies to: `compatible = "zmk,behavior-caps-word"`
 
-| Property         | Type  | Description                                                                          | Default                         |
-| ---------------- | ----- | ------------------------------------------------------------------------------------ | ------------------------------- |
-| `#binding-cells` | int   | Must be `<0>`                                                                        |                                 |
-| `continue-list`  | array | List of [keycodes](/docs/keymaps/list-of-keycodes) which do not deactivate caps lock | `<UNDERSCORE BACKSPACE DELETE>` |
-| `mods`           | int   | A bit field of modifiers to apply                                                    | `<MOD_LSFT>`                    |
+| Property             | Type  | Description                                                                   | Default                         |
+| -------------------- | ----- | ----------------------------------------------------------------------------- | ------------------------------- |
+| `#binding-cells`     | int   | Must be `<0>`                                                                 |                                 |
+| `continue-list`      | array | List of [keycodes](/docs/keymaps/list-of-keycodes) that keep Caps Word active | `<UNDERSCORE BACKSPACE DELETE>` |
+| `mods`               | int   | A bit field of modifiers to apply                                             | `<MOD_LSFT>`                    |
+| `break-on-modifiers` | bool  | End Caps Word on a modifier press unless the modifier is in `continue-list`   | false                           |
 
 `continue-list` is treated as if it always includes alphanumeric characters (A-Z, 0-9).
 
