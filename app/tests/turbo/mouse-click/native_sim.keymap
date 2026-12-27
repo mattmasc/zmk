@@ -1,0 +1,32 @@
+/*
+ * Copyright (c) 2026 The ZMK Contributors
+ * SPDX-License-Identifier: MIT
+ */
+
+#include "../behavior_keymap.dtsi"
+#include <dt-bindings/zmk/pointing.h>
+
+/ {
+    behaviors {
+        turbo_click: turbo_click {
+            compatible = "zmk,behavior-turbo-key";
+            #binding-cells = <0>;
+            bindings = <&mkp LCLK>;
+            wait-ms = <50>;
+            tap-ms = <20>;
+        };
+    };
+};
+
+&{/keymap/default_layer} {
+    bindings = <&turbo_click &none &none &none>;
+};
+
+&kscan {
+    events = <
+        ZMK_MOCK_PRESS(0,0,110)
+        ZMK_MOCK_RELEASE(0,0,100)
+        ZMK_MOCK_PRESS(0,1,100)
+        ZMK_MOCK_RELEASE(0,1,10)
+    >;
+};

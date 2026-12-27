@@ -1,0 +1,37 @@
+/*
+ * Copyright (c) 2026 The ZMK Contributors
+ * SPDX-License-Identifier: MIT
+ */
+
+#include "../behavior_keymap.dtsi"
+
+/ {
+    behaviors {
+        turbo_param: turbo_param {
+            compatible = "zmk,behavior-turbo-key-one-param";
+            #binding-cells = <1>;
+            bindings = <&turbo_param_1to1>, <&kp TURBO_PLACEHOLDER>;
+        };
+
+        turbo_mod_tap: turbo_mod_tap {
+            compatible = "zmk,behavior-turbo-key-two-param";
+            #binding-cells = <2>;
+            bindings = <&turbo_param_2to2>, <&mt LCTRL TURBO_PLACEHOLDER>;
+        };
+    };
+};
+
+&{/keymap/default_layer} {
+    bindings = <&turbo_param A &turbo_param B &turbo_mod_tap LSFT C &none>;
+};
+
+&kscan {
+    events = <
+        ZMK_MOCK_PRESS(0,0,20)
+        ZMK_MOCK_RELEASE(0,0,30)
+        ZMK_MOCK_PRESS(0,1,20)
+        ZMK_MOCK_RELEASE(0,1,30)
+        ZMK_MOCK_PRESS(1,0,20)
+        ZMK_MOCK_RELEASE(1,0,30)
+    >;
+};

@@ -72,6 +72,7 @@ module.exports = {
             "keymaps/behaviors/mod-morph",
             "keymaps/behaviors/macros",
             "keymaps/behaviors/dynamic-macros",
+            "keymaps/behaviors/turbo",
             "keymaps/behaviors/leader-key",
             "keymaps/behaviors/tri-state",
             "keymaps/behaviors/adaptive-key",
