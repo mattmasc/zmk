@@ -4,6 +4,8 @@ manifest:
       url-base: https://github.com/zephyrproject-rtos
     - name: zmkfirmware
       url-base: https://github.com/zmkfirmware
+    - name: urob
+      url-base: https://github.com/urob
   projects:
     - name: zephyr
       remote: zmkfirmware
@@ -42,6 +44,10 @@ manifest:
       revision: 6cb4c283e76209d59c45fbcb218800cd19e9339d
       path: modules/msgs/zmk-studio-messages
       remote: zmkfirmware
+    - name: zmk-leader-key
+      remote: urob
+      revision: 4745294d5f2bc12bbdf91471dd85bfbdbb35c47d
+      path: modules/zmk/leader-key
   group-filter: [+optional]
   self:
     west-commands: scripts/west-commands.yml
