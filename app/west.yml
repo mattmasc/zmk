@@ -4,8 +4,8 @@ manifest:
       url-base: https://github.com/zephyrproject-rtos
     - name: zmkfirmware
       url-base: https://github.com/zmkfirmware
-    - name: urob
-      url-base: https://github.com/urob
+    - name: mattmasc
+      url-base: https://github.com/mattmasc
   projects:
     - name: zephyr
       remote: zmkfirmware
@@ -45,21 +45,25 @@ manifest:
       path: modules/msgs/zmk-studio-messages
       remote: zmkfirmware
     - name: zmk-leader-key
-      remote: urob
+      remote: mattmasc
       revision: 4745294d5f2bc12bbdf91471dd85bfbdbb35c47d
       path: modules/zmk/leader-key
     - name: zmk-tri-state
-      remote: urob
+      remote: mattmasc
       revision: c08969627245adeddbcdb6dfc1a4c167c04160e2
       path: modules/zmk/tri-state
     - name: zmk-adaptive-key
-      remote: urob
+      remote: mattmasc
       revision: e987227d625e8863343baf16bd11ff90310482a5
       path: modules/zmk/adaptive-key
     - name: zmk-auto-layer
-      remote: urob
+      remote: mattmasc
       revision: b50d514219c5ad61198f9a8be137c59d0674b11c
       path: modules/zmk/auto-layer
+    - name: zmk-getreuer
+      remote: mattmasc
+      revision: 5e7854fd2356e00ce8f2c31611d3ec658a87f646
+      path: modules/zmk/getreuer
   group-filter: [+optional]
   self:
     west-commands: scripts/west-commands.yml
