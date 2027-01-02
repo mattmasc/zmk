@@ -62,7 +62,7 @@ manifest:
       path: modules/zmk/auto-layer
     - name: zmk-getreuer
       remote: mattmasc
-      revision: 5e7854fd2356e00ce8f2c31611d3ec658a87f646
+      revision: bec4a3f25f275e9ee0d4e9575c8bd940eafb4b17
       path: modules/zmk/getreuer
   group-filter: [+optional]
   self:
